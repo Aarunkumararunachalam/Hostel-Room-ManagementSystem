@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  build.xml — Apache Ant Build Script
+  ====================================================
+  Automates compiling Java sources and packaging the
+  web application into a WAR file for deployment.
+
+  Usage:
+    ant compile   → Compile all Java source files
+    ant war       → Package project into hostel.war
+    ant clean     → Delete compiled output
+    ant all       → clean + compile + war
+  ====================================================
+-->
+<project name="HostelRoomManagement" default="all" basedir=".">
+
+  <!-- ---- Project properties ---- -->
+  <property name="src.dir"      value="src"/>
+  <property name="web.dir"      value="WebContent"/>
+  <property name="build.dir"    value="build"/>
+  <property name="classes.dir"  value="${build.dir}/classes"/>
+  <property name="lib.dir"      value="${web.dir}/WEB-INF/lib"/>
+  <property name="war.name"     value="hostel.war"/>
+
+  <!-- Path to Tomcat's servlet-api.jar (adjust if needed) -->
+  <property name="tomcat.home"  value="C:/apache-tomcat-9.0"/>
+
+  <!-- ---- Compilation classpath ---- -->
+  <path id="compile.classpath">
+    <fileset dir="${lib.dir}">
+      <include name="*.jar"/>
+    </fileset>
+    <fileset dir="${tomcat.home}/lib">
+      <include name="servlet-api.jar"/>
+    </fileset>
+  </path>
+
+  <!-- ============================================================
+       TARGET: clean — Remove the build output directory
+  ============================================================ -->
+  <target name="clean" description="Delete build output">
+    <delete dir="${build.dir}"/>
+    <echo>Build directory cleaned.</echo>
+  </target>
+
+  <!-- ============================================================
+       TARGET: compile — Compile all Java source files
+  ============================================================ -->
+  <target name="compile" description="Compile Java sources">
+    <mkdir dir="${classes.dir}"/>
+    <javac
+      srcdir="${src.dir}"
+      destdir="${classes.dir}"
+      includeantruntime="false"
+      debug="true"
+      encoding="UTF-8">
+      <classpath refid="compile.classpath"/>
+    </javac>
+    <echo>Compilation successful.</echo>
+  </target>
+
+  <!-- ============================================================
+       TARGET: war — Package the project into a WAR file
+  ============================================================ -->
+  <target name="war" depends="compile" description="Package into WAR">
+    <war destfile="${build.dir}/${war.name}" webxml="${web.dir}/WEB-INF/web.xml">
+      <!-- Include all WebContent files (HTML, CSS, JS) -->
+      <fileset dir="${web.dir}">
+        <exclude name="WEB-INF/web.xml"/>
+      </fileset>
+      <!-- Include compiled class files -->
+      <classes dir="${classes.dir}"/>
+      <!-- Include all JARs in WEB-INF/lib -->
+      <lib dir="${lib.dir}"/>
+    </war>
+    <echo>WAR file created: ${build.dir}/${war.name}</echo>
+  </target>
+
+  <!-- ============================================================
+       TARGET: all — Full clean build
+  ============================================================ -->
+  <target name="all" depends="clean, compile, war"
+          description="Full clean build">
+    <echo>Build complete! Deploy ${build.dir}/${war.name} to Tomcat's webapps/ folder.</echo>
+  </target>
+
+</project>

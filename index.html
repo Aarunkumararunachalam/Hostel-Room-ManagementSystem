@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hostel Room Management System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    /* ═══════════════════════════════════════════════
+       RESET & BASE
+    ═══════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary:       #2563eb;
+      --primary-dark:  #1d4ed8;
+      --primary-light: #dbeafe;
+      --success:       #16a34a;
+      --success-dark:  #15803d;
+      --danger:        #dc2626;
+      --danger-dark:   #b91c1c;
+      --warning:       #d97706;
+      --purple:        #7c3aed;
+      --purple-dark:   #6d28d9;
+      --bg:            #f0f4f8;
+      --card:          #ffffff;
+      --border:        #e2e8f0;
+      --text:          #1e293b;
+      --muted:         #64748b;
+      --radius:        12px;
+      --shadow:        0 4px 24px rgba(0,0,0,0.09);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ═══════════════════════════════════════════════
+       ── AUTH PAGES (Login / Sign Up) ──
+    ═══════════════════════════════════════════════ */
+    #auth-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: stretch;
+    }
+
+    /* Left decorative panel */
+    .auth-left {
+      flex: 1;
+      background: linear-gradient(145deg, #0f2557 0%, #1e3a8a 45%, #2563eb 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .auth-left::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M50 50v-10h-4v10h-10v4h10v10h4v-10h10v-4H50zM10 10V0H6v10H-4v4h10v10h4V14h10v-4H10z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .auth-left-logo {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      position: relative;
+      filter: drop-shadow(0 4px 20px rgba(0,0,0,0.3));
+    }
+    .auth-left h2 {
+      color: #fff;
+      font-size: 2rem;
+      font-weight: 800;
+      text-align: center;
+      position: relative;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .auth-left p {
+      color: rgba(255,255,255,0.7);
+      font-size: 1rem;
+      text-align: center;
+      position: relative;
+      max-width: 300px;
+      line-height: 1.6;
+    }
+    .auth-features {
+      margin-top: 40px;
+      position: relative;
+      width: 100%;
+      max-width: 320px;
+    }
+    .auth-feature {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .auth-feature-icon { font-size: 1.3rem; }
+
+    /* Right form panel */
+    .auth-right {
+      width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 40px;
+      background: #fff;
+    }
+
+    /* Auth form card */
+    .auth-card { width: 100%; }
+    .auth-card-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .auth-card-sub {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 32px;
+    }
+    .auth-card-sub a {
+      color: var(--primary);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .auth-card-sub a:hover { text-decoration: underline; }
+
+    .auth-form .form-group { margin-bottom: 18px; }
+    .auth-form label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 7px;
+    }
+
+    .input-wrap { position: relative; }
+    .input-icon {
+      position: absolute;
+      left: 14px; top: 50%;
+      transform: translateY(-50%);
+      font-size: 1rem;
+      pointer-events: none;
+      color: var(--muted);
+    }
+    .input-wrap input {
+      width: 100%;
+      padding: 12px 14px 12px 40px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #fafafa;
+      transition: all 0.2s;
+      outline: none;
+    }
+    .input-wrap input:focus {
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+    }
+    .input-wrap input.input-error { border-color: var(--danger); }
+    .input-wrap .toggle-pw {
+      position: absolute;
+      right: 14px; top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: var(--muted);
+      user-select: none;
+    }
+    .input-wrap .toggle-pw:hover { color: var(--primary); }
+
+    .field-error {
+      color: var(--danger);
+      font-size: 0.78rem;
+      margin-top: 5px;
+      font-weight: 500;
+      display: none;
+    }
+
+    /* Remember me / forgot */
+    .auth-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .remember-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.87rem;
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .remember-label input[type=checkbox] { accent-color: var(--primary); }
+    .forgot-link {
+      font-size: 0.87rem;
+      color: var(--primary);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .forgot-link:hover { text-decoration: underline; }
+
+    /* Auth submit button */
+    .btn-auth {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.3px;
+      transition: all 0.2s;
+      box-shadow: 0 4px 14px rgba(37,99,235,0.35);
+    }
+    .btn-auth:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(37,99,235,0.4);
+    }
+    .btn-auth:active { transform: none; }
+
+    /* Divider */
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 22px 0;
+      color: var(--muted);
+      font-size: 0.83rem;
+    }
+    .auth-divider::before, .auth-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Social buttons */
+    .btn-social {
+      width: 100%;
+      padding: 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: #fff;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s;
+      margin-bottom: 10px;
+    }
+    .btn-social:hover { background: #f8fafc; border-color: #cbd5e1; }
+
+    /* Auth alert banner */
+    .auth-alert {
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .auth-alert.show { display: block; }
+    .auth-alert-error   { background: #fee2e2; color: #991b1b; border-left: 3px solid var(--danger); }
+    .auth-alert-success { background: #dcfce7; color: #166534; border-left: 3px solid var(--success); }
+
+    /* Password strength */
+    .pw-strength {
+      margin-top: 8px;
+      display: none;
+    }
+    .pw-strength-bar {
+      height: 4px;
+      border-radius: 99px;
+      background: var(--border);
+      overflow: hidden;
+      margin-bottom: 4px;
+    }
+    .pw-strength-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: all 0.3s;
+      width: 0;
+    }
+    .pw-strength-label { font-size: 0.76rem; font-weight: 600; }
+
+    /* Form row (two columns) */
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    /* ═══════════════════════════════════════════════
+       ── MAIN APP (shown after login) ──
+    ═══════════════════════════════════════════════ */
+    #app-screen { display: none; flex-direction: column; min-height: 100vh; }
+
+    /* HEADER */
+    .header {
+      background: linear-gradient(135deg, #0f2557 0%, #1e3a8a 50%, #2563eb 100%);
+      color: #fff;
+      padding: 22px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+      position: relative;
+      overflow: hidden;
+    }
+    .header::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .header-left { position: relative; }
+    .header h1 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.3px; }
+    .header p  { color: rgba(255,255,255,0.65); font-size: 0.83rem; margin-top: 2px; }
+
+    .header-right {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 40px;
+      padding: 7px 16px 7px 8px;
+    }
+    .user-avatar {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #60a5fa, #a78bfa);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.4);
+    }
+    .user-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #fff;
+    }
+    .btn-logout {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-logout:hover { background: rgba(220,38,38,0.7); border-color: transparent; }
+
+    /* NAV */
+    .nav {
+      background: #fff;
+      display: flex;
+      gap: 10px;
+      padding: 12px 28px;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 20px;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: none; }
+    .btn-primary   { background: var(--primary);  color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); box-shadow: 0 4px 14px rgba(37,99,235,0.35); }
+    .btn-success   { background: var(--success);  color: #fff; }
+    .btn-success:hover { background: var(--success-dark); box-shadow: 0 4px 14px rgba(22,163,74,0.35); }
+    .btn-danger    { background: var(--danger);   color: #fff; }
+    .btn-danger:hover  { background: var(--danger-dark); box-shadow: 0 4px 14px rgba(220,38,38,0.35); }
+    .btn-purple    { background: var(--purple);   color: #fff; }
+    .btn-purple:hover  { background: var(--purple-dark); box-shadow: 0 4px 14px rgba(124,58,237,0.35); }
+    .btn-secondary { background: #f1f5f9; color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { background: #e2e8f0; }
+    .btn-sm { padding: 6px 13px; font-size: 0.8rem; border-radius: 6px; }
+
+    /* TOAST */
+    #toast {
+      position: fixed; top: 20px; right: 24px; z-index: 9999;
+      padding: 14px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+      display: none;
+      max-width: 360px;
+    }
+    .toast-success { background: #dcfce7; color: #166534; border-left: 4px solid #16a34a; }
+    .toast-error   { background: #fee2e2; color: #991b1b; border-left: 4px solid #dc2626; }
+    .toast-warning { background: #fef9c3; color: #713f12; border-left: 4px solid #d97706; }
+
+    /* STATS */
+    .stats-bar {
+      display: flex;
+      gap: 14px;
+      padding: 14px 28px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .stat-card {
+      background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 120px;
+    }
+    .stat-icon { font-size: 1.5rem; }
+    .stat-label { font-size: 0.72rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+    .stat-value { font-size: 1.4rem; font-weight: 800; color: var(--text); line-height: 1; }
+
+    /* MAIN */
+    .main {
+      flex: 1;
+      padding: 24px 28px;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* CARD */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px;
+      margin-bottom: 22px;
+    }
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-left: 4px solid var(--primary);
+      padding-left: 12px;
+    }
+    .badge-count {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 20px;
+    }
+
+    /* FORM */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label {
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .req { color: var(--danger); }
+    .form-group input, .form-group select {
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #fafafa;
+      transition: all 0.2s;
+      outline: none;
+    }
+    .form-group input:focus, .form-group select:focus {
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+    }
+    .form-actions { grid-column: 1/-1; display: flex; gap: 10px; margin-top: 4px; }
+
+    /* TABLE */
+    .table-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      padding: 9px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      width: 240px;
+      transition: all 0.2s;
+    }
+    .search-box:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+    .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    thead tr { background: linear-gradient(135deg, #0f2557, #1e3a8a); }
+    thead th { padding: 13px 16px; text-align: left; color: #fff; font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; }
+    tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:nth-child(even) { background: #f8fafc; }
+    tbody tr:hover { background: #eff6ff; }
+    tbody td { padding: 12px 16px; vertical-align: middle; }
+    .td-actions { display: flex; gap: 7px; }
+    .occ-bar { width: 70px; height: 7px; background: #e2e8f0; border-radius: 99px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 6px; }
+    .occ-fill { height: 100%; border-radius: 99px; transition: width 0.4s; }
+    .status { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; }
+    .s-available { background: #dcfce7; color: #166534; }
+    .s-full      { background: #fee2e2; color: #991b1b; }
+    .no-data { text-align: center; padding: 48px 20px; color: var(--muted); }
+    .no-data-icon { font-size: 3rem; margin-bottom: 10px; }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(15,37,87,0.55);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      padding: 30px;
+      width: 100%;
+      max-width: 580px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+      animation: slideUp 0.25s ease;
+    }
+    @keyframes slideUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+    .modal-title  { font-size: 1.15rem; font-weight: 700; }
+    .modal-close  { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--muted); line-height:1; }
+    .modal-close:hover { color: var(--danger); }
+
+    /* CONFIRM */
+    .confirm-overlay { position: fixed; inset: 0; background: rgba(15,37,87,0.55); backdrop-filter: blur(4px); z-index: 200; display: none; align-items: center; justify-content: center; }
+    .confirm-overlay.open { display: flex; }
+    .confirm-box { background: #fff; border-radius: 16px; padding: 32px; max-width: 380px; width: 90%; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.25); }
+    .confirm-icon { font-size: 3rem; margin-bottom: 10px; }
+    .confirm-box h3 { font-size: 1.1rem; margin-bottom: 8px; }
+    .confirm-box p  { color: var(--muted); font-size: 0.9rem; margin-bottom: 22px; }
+    .confirm-btns  { display: flex; gap: 10px; justify-content: center; }
+
+    /* FOOTER */
+    .footer {
+      background: #0f2557;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 860px) {
+      .auth-left { display: none; }
+      .auth-right { width: 100%; padding: 40px 24px; }
+    }
+    @media (max-width: 640px) {
+      .main { padding: 16px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .stats-bar { padding: 10px 16px; }
+      .search-box { width: 100%; }
+      .form-row-2 { grid-template-columns: 1fr; }
+      .header { padding: 16px; }
+      .header h1 { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     AUTH SCREEN  (Login + Sign Up)
+═══════════════════════════════════════════════════════ -->
+<div id="auth-screen">
+
+  <!-- Left Panel -->
+  <div class="auth-left">
+    <div class="auth-left-logo">🏨</div>
+    <h2>Hostel Room<br/>Management System</h2>
+    <p>Efficiently manage all hostel rooms — add, view, update and delete with ease.</p>
+    <div class="auth-features">
+      <div class="auth-feature">
+        <span class="auth-feature-icon">➕</span>
+        <span>Add &amp; manage rooms easily</span>
+      </div>
+      <div class="auth-feature">
+        <span class="auth-feature-icon">📋</span>
+        <span>View real-time room status</span>
+      </div>
+      <div class="auth-feature">
+        <span class="auth-feature-icon">🔒</span>
+        <span>Secure login &amp; user accounts</span>
+      </div>
+      <div class="auth-feature">
+        <span class="auth-feature-icon">📊</span>
+        <span>Live occupancy statistics</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Panel -->
+  <div class="auth-right">
+
+    <!-- ── LOGIN FORM ── -->
+    <div class="auth-card" id="login-panel">
+      <div class="auth-card-title">Welcome back! 👋</div>
+      <div class="auth-card-sub">
+        Don't have an account? <a onclick="switchPanel('signup')">Sign Up</a>
+      </div>
+
+      <div class="auth-alert auth-alert-error" id="login-alert"></div>
+
+      <form class="auth-form" id="login-form" onsubmit="doLogin(event)" novalidate>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <div class="input-wrap">
+            <span class="input-icon">📧</span>
+            <input type="email" id="l-email" placeholder="you@example.com" autocomplete="email"/>
+          </div>
+          <span class="field-error" id="l-email-err">Please enter a valid email.</span>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="l-pass" placeholder="Enter your password" autocomplete="current-password"/>
+            <span class="toggle-pw" onclick="togglePw('l-pass', this)">👁️</span>
+          </div>
+          <span class="field-error" id="l-pass-err">Password is required.</span>
+        </div>
+
+        <div class="auth-row">
+          <label class="remember-label">
+            <input type="checkbox" id="l-remember"/>
+            Remember me
+          </label>
+          <span class="forgot-link" onclick="showForgot()">Forgot password?</span>
+        </div>
+
+        <button type="submit" class="btn-auth">🚀 Login</button>
+      </form>
+
+      <div class="auth-divider">or continue with</div>
+
+      <button class="btn-social" onclick="guestLogin()">
+        👤 Continue as Guest
+      </button>
+
+      <div style="margin-top:20px; padding:12px 16px; background:#f0fdf4; border-radius:8px; border:1px solid #bbf7d0; font-size:0.82rem; color:#166534;">
+        <strong>🔑 Demo Credentials:</strong><br/>
+        Email: <code>admin@hostel.com</code> &nbsp;|&nbsp; Password: <code>admin123</code>
+      </div>
+    </div>
+
+    <!-- ── SIGN UP FORM ── -->
+    <div class="auth-card" id="signup-panel" style="display:none">
+      <div class="auth-card-title">Create Account ✨</div>
+      <div class="auth-card-sub">
+        Already have an account? <a onclick="switchPanel('login')">Login</a>
+      </div>
+
+      <div class="auth-alert auth-alert-error"   id="signup-alert-error"></div>
+      <div class="auth-alert auth-alert-success"  id="signup-alert-success"></div>
+
+      <form class="auth-form" id="signup-form" onsubmit="doSignup(event)" novalidate>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>First Name</label>
+            <div class="input-wrap">
+              <span class="input-icon">👤</span>
+              <input type="text" id="s-fname" placeholder="John" autocomplete="given-name"/>
+            </div>
+            <span class="field-error" id="s-fname-err">First name required.</span>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <div class="input-wrap">
+              <span class="input-icon">👤</span>
+              <input type="text" id="s-lname" placeholder="Doe" autocomplete="family-name"/>
+            </div>
+            <span class="field-error" id="s-lname-err">Last name required.</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <div class="input-wrap">
+            <span class="input-icon">📧</span>
+            <input type="email" id="s-email" placeholder="you@example.com" autocomplete="email"/>
+          </div>
+          <span class="field-error" id="s-email-err">Please enter a valid email.</span>
+        </div>
+
+        <div class="form-group">
+          <label>Role</label>
+          <div class="input-wrap" style="padding-left:0">
+            <select id="s-role" style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:9px;font-family:inherit;font-size:0.95rem;background:#fafafa;outline:none;appearance:auto">
+              <option value="Admin">Admin</option>
+              <option value="Manager">Manager</option>
+              <option value="Staff">Staff</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="s-pass" placeholder="Min. 6 characters" oninput="checkStrength(this.value)" autocomplete="new-password"/>
+            <span class="toggle-pw" onclick="togglePw('s-pass', this)">👁️</span>
+          </div>
+          <span class="field-error" id="s-pass-err">Password must be at least 6 characters.</span>
+          <div class="pw-strength" id="pw-strength">
+            <div class="pw-strength-bar">
+              <div class="pw-strength-fill" id="pw-fill"></div>
+            </div>
+            <span class="pw-strength-label" id="pw-label"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="s-cpass" placeholder="Re-enter password" autocomplete="new-password"/>
+            <span class="toggle-pw" onclick="togglePw('s-cpass', this)">👁️</span>
+          </div>
+          <span class="field-error" id="s-cpass-err">Passwords do not match.</span>
+        </div>
+
+        <div style="margin-bottom:18px">
+          <label class="remember-label">
+            <input type="checkbox" id="s-terms"/>
+            I agree to the <a style="color:var(--primary);font-weight:600">Terms &amp; Conditions</a>
+          </label>
+          <span class="field-error" id="s-terms-err">You must agree to the terms.</span>
+        </div>
+
+        <button type="submit" class="btn-auth">🎉 Create Account</button>
+      </form>
+    </div>
+
+  </div><!-- /auth-right -->
+</div><!-- /auth-screen -->
+
+<!-- ═══════════════════════════════════════════════════════
+     APP SCREEN  (shown after login)
+═══════════════════════════════════════════════════════ -->
+<div id="app-screen">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <h1>🏨 Hostel Room Management System</h1>
+      <p>Add · View · Update · Delete rooms in real time</p>
+    </div>
+    <div class="header-right">
+      <div class="user-chip">
+        <div class="user-avatar" id="user-avatar">A</div>
+        <span class="user-name" id="user-name">Admin</span>
+      </div>
+      <button class="btn-logout" onclick="doLogout()">🚪 Logout</button>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <div class="nav">
+    <button class="btn btn-primary" id="nav-add"  onclick="showSection('add')">➕ Add Room</button>
+    <button class="btn btn-secondary" id="nav-view" onclick="showSection('view')">📋 View Rooms</button>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat-card">
+      <span class="stat-icon">🏠</span>
+      <div><div class="stat-label">Total Rooms</div><div class="stat-value" id="stat-total">0</div></div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon">✅</span>
+      <div><div class="stat-label">Available</div><div class="stat-value" id="stat-avail" style="color:var(--success)">0</div></div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon">🔴</span>
+      <div><div class="stat-label">Full</div><div class="stat-value" id="stat-full" style="color:var(--danger)">0</div></div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon">🛏️</span>
+      <div><div class="stat-label">Total Beds</div><div class="stat-value" id="stat-beds">0</div></div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon">👥</span>
+      <div><div class="stat-label">Occupied</div><div class="stat-value" id="stat-occ" style="color:var(--warning)">0</div></div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- ADD ROOM -->
+    <div class="card" id="sec-add">
+      <div class="card-title">➕ Add New Room</div>
+      <form id="add-form" onsubmit="addRoom(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="f-num">Room Number <span class="req">*</span></label>
+            <input type="text" id="f-num" placeholder="e.g. 101 or A-202" required maxlength="10"/>
+          </div>
+          <div class="form-group">
+            <label for="f-type">Room Type <span class="req">*</span></label>
+            <select id="f-type" required>
+              <option value="" disabled selected>-- Select --</option>
+              <option>Single</option><option>Double</option>
+              <option>Triple</option><option>Dormitory</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="f-cap">Capacity (beds) <span class="req">*</span></label>
+            <input type="number" id="f-cap" min="1" max="20" placeholder="e.g. 2" required/>
+          </div>
+          <div class="form-group">
+            <label for="f-occ">Occupied Beds</label>
+            <input type="number" id="f-occ" min="0" max="20" value="0"/>
+          </div>
+          <div class="form-group">
+            <label for="f-status">Status <span class="req">*</span></label>
+            <select id="f-status" required>
+              <option value="Available">Available</option>
+              <option value="Full">Full</option>
+            </select>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-success">💾 Save Room</button>
+            <button type="button" class="btn btn-secondary" onclick="document.getElementById('add-form').reset()">🔄 Reset</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- VIEW ROOMS -->
+    <div class="card" id="sec-view" style="display:none">
+      <div class="card-title">📋 All Rooms <span class="badge-count" id="room-count">0</span></div>
+      <div class="table-toolbar">
+        <input type="text" class="search-box" id="search-box" placeholder="🔍 Search rooms…" oninput="renderTable()"/>
+        <button class="btn btn-primary btn-sm" onclick="showSection('add')">➕ Add Room</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th><th>Room No.</th><th>Type</th><th>Capacity</th>
+              <th>Occupied</th><th>Available</th><th>Occupancy</th><th>Status</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="room-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+
+  <!-- FOOTER -->
+  <div class="footer">&copy; 2024 Hostel Room Management System &nbsp;|&nbsp; All data saved in browser storage</div>
+
+</div><!-- /app-screen -->
+
+<!-- EDIT MODAL -->
+<div class="modal-overlay" id="edit-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">✏️ Edit Room</span>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <form id="edit-form" onsubmit="saveEdit(event)">
+      <input type="hidden" id="e-id"/>
+      <div class="form-grid">
+        <div class="form-group"><label>Room Number <span class="req">*</span></label><input type="text" id="e-num" required maxlength="10"/></div>
+        <div class="form-group"><label>Room Type <span class="req">*</span></label>
+          <select id="e-type" required><option>Single</option><option>Double</option><option>Triple</option><option>Dormitory</option></select>
+        </div>
+        <div class="form-group"><label>Capacity <span class="req">*</span></label><input type="number" id="e-cap" min="1" max="20" required/></div>
+        <div class="form-group"><label>Occupied Beds</label><input type="number" id="e-occ" min="0" max="20"/></div>
+        <div class="form-group"><label>Status <span class="req">*</span></label>
+          <select id="e-status" required><option value="Available">Available</option><option value="Full">Full</option></select>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-success">💾 Update</button>
+          <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- DELETE CONFIRM -->
+<div class="confirm-overlay" id="confirm-modal">
+  <div class="confirm-box">
+    <div class="confirm-icon">🗑️</div>
+    <h3>Delete Room?</h3>
+    <p id="confirm-msg">This action cannot be undone.</p>
+    <div class="confirm-btns">
+      <button class="btn btn-danger" onclick="confirmDelete()">Yes, Delete</button>
+      <button class="btn btn-secondary" onclick="closeConfirm()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════════════════ -->
+<script>
+/* ───────────────────────────────────────────────
+   STORAGE KEYS
+─────────────────────────────────────────────── */
+const USERS_KEY   = 'hostel_users';
+const SESSION_KEY = 'hostel_session';
+const ROOMS_KEY   = 'hostel_rooms';
+
+/* ───────────────────────────────────────────────
+   SEED DEFAULT ADMIN + DEMO ROOMS
+─────────────────────────────────────────────── */
+function seed() {
+  // Seed admin user
+  if (!localStorage.getItem(USERS_KEY)) {
+    const defaultUsers = [
+      { id:1, fname:'Admin', lname:'User', email:'admin@hostel.com', password:'admin123', role:'Admin' }
+    ];
+    localStorage.setItem(USERS_KEY, JSON.stringify(defaultUsers));
+  }
+  // Seed sample rooms
+  if (!localStorage.getItem(ROOMS_KEY)) {
+    const sample = [
+      { id:1, number:'101', type:'Single',    capacity:1, occupied:0, status:'Available' },
+      { id:2, number:'102', type:'Double',    capacity:2, occupied:1, status:'Available' },
+      { id:3, number:'103', type:'Triple',    capacity:3, occupied:3, status:'Full'      },
+      { id:4, number:'104', type:'Double',    capacity:2, occupied:2, status:'Full'      },
+      { id:5, number:'105', type:'Dormitory', capacity:8, occupied:4, status:'Available' },
+    ];
+    localStorage.setItem(ROOMS_KEY, JSON.stringify(sample));
+  }
+}
+
+/* ───────────────────────────────────────────────
+   AUTH — INIT
+─────────────────────────────────────────────── */
+function init() {
+  seed();
+  const session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+  if (session) {
+    enterApp(session);
+  } else {
+    document.getElementById('auth-screen').style.display = 'flex';
+    document.getElementById('app-screen').style.display  = 'none';
+  }
+}
+
+/* ───────────────────────────────────────────────
+   SWITCH LOGIN ↔ SIGNUP
+─────────────────────────────────────────────── */
+function switchPanel(panel) {
+  document.getElementById('login-panel').style.display  = panel === 'login'  ? 'block' : 'none';
+  document.getElementById('signup-panel').style.display = panel === 'signup' ? 'block' : 'none';
+  clearAlerts();
+}
+
+/* ───────────────────────────────────────────────
+   LOGIN
+─────────────────────────────────────────────── */
+function doLogin(e) {
+  e.preventDefault();
+  clearAlerts();
+
+  const email = document.getElementById('l-email').value.trim();
+  const pass  = document.getElementById('l-pass').value;
+  let valid = true;
+
+  if (!email || !/\S+@\S+\.\S+/.test(email)) {
+    showFieldErr('l-email-err'); valid = false;
+  }
+  if (!pass) {
+    showFieldErr('l-pass-err'); valid = false;
+  }
+  if (!valid) return;
+
+  const users = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+  const user  = users.find(u => u.email.toLowerCase() === email.toLowerCase() && u.password === pass);
+
+  if (!user) {
+    showAlert('login-alert', '❌ Incorrect email or password. Please try again.', 'error');
+    return;
+  }
+
+  // Remember me
+  const remember = document.getElementById('l-remember').checked;
+  const session  = { id: user.id, fname: user.fname, lname: user.lname, email: user.email, role: user.role };
+  localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+  if (!remember) sessionStorage.setItem('session_temp', '1');
+
+  enterApp(session);
+  toast('👋 Welcome back, ' + user.fname + '!', 'success');
+}
+
+/* ───────────────────────────────────────────────
+   GUEST LOGIN
+─────────────────────────────────────────────── */
+function guestLogin() {
+  const session = { id: 0, fname: 'Guest', lname: 'User', email: 'guest@hostel.com', role: 'Viewer' };
+  localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+  enterApp(session);
+  toast('👤 Continuing as Guest', 'warning');
+}
+
+/* ───────────────────────────────────────────────
+   SIGN UP
+─────────────────────────────────────────────── */
+function doSignup(e) {
+  e.preventDefault();
+  clearAlerts();
+
+  const fname = document.getElementById('s-fname').value.trim();
+  const lname = document.getElementById('s-lname').value.trim();
+  const email = document.getElementById('s-email').value.trim();
+  const role  = document.getElementById('s-role').value;
+  const pass  = document.getElementById('s-pass').value;
+  const cpass = document.getElementById('s-cpass').value;
+  const terms = document.getElementById('s-terms').checked;
+  let valid = true;
+
+  if (!fname) { showFieldErr('s-fname-err'); valid = false; }
+  if (!lname) { showFieldErr('s-lname-err'); valid = false; }
+  if (!email || !/\S+@\S+\.\S+/.test(email)) { showFieldErr('s-email-err'); valid = false; }
+  if (!pass || pass.length < 6) { showFieldErr('s-pass-err'); valid = false; }
+  if (pass !== cpass) { showFieldErr('s-cpass-err'); valid = false; }
+  if (!terms) { showFieldErr('s-terms-err'); valid = false; }
+  if (!valid) return;
+
+  const users = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+  if (users.find(u => u.email.toLowerCase() === email.toLowerCase())) {
+    showAlert('signup-alert-error', '❌ An account with this email already exists.', 'error');
+    return;
+  }
+
+  const newUser = {
+    id: users.length ? Math.max(...users.map(u => u.id)) + 1 : 1,
+    fname, lname, email, password: pass, role
+  };
+  users.push(newUser);
+  localStorage.setItem(USERS_KEY, JSON.stringify(users));
+
+  showAlert('signup-alert-success', '✅ Account created! Redirecting to login…', 'success');
+  document.getElementById('signup-form').reset();
+  document.getElementById('pw-strength').style.display = 'none';
+
+  setTimeout(() => switchPanel('login'), 1800);
+}
+
+/* ───────────────────────────────────────────────
+   ENTER APP
+─────────────────────────────────────────────── */
+function enterApp(session) {
+  document.getElementById('auth-screen').style.display = 'none';
+  document.getElementById('app-screen').style.display  = 'flex';
+
+  const fullName = session.fname + ' ' + session.lname;
+  const initials = (session.fname[0] + (session.lname[0] || '')).toUpperCase();
+  document.getElementById('user-name').textContent   = fullName + ' (' + session.role + ')';
+  document.getElementById('user-avatar').textContent = initials;
+
+  updateStats();
+  showSection('view');
+}
+
+/* ───────────────────────────────────────────────
+   LOGOUT
+─────────────────────────────────────────────── */
+function doLogout() {
+  if (!confirm('Are you sure you want to logout?')) return;
+  localStorage.removeItem(SESSION_KEY);
+  document.getElementById('app-screen').style.display  = 'none';
+  document.getElementById('auth-screen').style.display = 'flex';
+  switchPanel('login');
+  toast('👋 Logged out successfully', 'warning');
+}
+
+/* ───────────────────────────────────────────────
+   PASSWORD STRENGTH
+─────────────────────────────────────────────── */
+function checkStrength(pw) {
+  const el    = document.getElementById('pw-strength');
+  const fill  = document.getElementById('pw-fill');
+  const label = document.getElementById('pw-label');
+  el.style.display = pw.length > 0 ? 'block' : 'none';
+
+  let score = 0;
+  if (pw.length >= 6) score++;
+  if (pw.length >= 10) score++;
+  if (/[A-Z]/.test(pw)) score++;
+  if (/[0-9]/.test(pw)) score++;
+  if (/[^A-Za-z0-9]/.test(pw)) score++;
+
+  const levels = [
+    { w:'20%',  color:'#dc2626', text:'Weak' },
+    { w:'40%',  color:'#ea580c', text:'Fair' },
+    { w:'60%',  color:'#d97706', text:'Good' },
+    { w:'80%',  color:'#65a30d', text:'Strong' },
+    { w:'100%', color:'#16a34a', text:'Very Strong' },
+  ];
+  const lvl = levels[Math.min(score, 4)];
+  fill.style.width      = lvl.w;
+  fill.style.background = lvl.color;
+  label.textContent     = lvl.text;
+  label.style.color     = lvl.color;
+}
+
+/* ───────────────────────────────────────────────
+   TOGGLE PASSWORD VISIBILITY
+─────────────────────────────────────────────── */
+function togglePw(inputId, btn) {
+  const inp = document.getElementById(inputId);
+  if (inp.type === 'password') { inp.type = 'text'; btn.textContent = '🙈'; }
+  else { inp.type = 'password'; btn.textContent = '👁️'; }
+}
+
+/* ───────────────────────────────────────────────
+   FORGOT PASSWORD
+─────────────────────────────────────────────── */
+function showForgot() {
+  const email = document.getElementById('l-email').value.trim();
+  if (!email) {
+    showAlert('login-alert', '⚠️ Enter your email above, then click Forgot Password.', 'error');
+    return;
+  }
+  const users = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+  const user  = users.find(u => u.email.toLowerCase() === email.toLowerCase());
+  if (user) {
+    showAlert('login-alert',
+      '🔑 Password hint: Your password is saved in browser storage. For demo: use <strong>admin123</strong>.', 'error');
+  } else {
+    showAlert('login-alert', '❌ No account found with that email.', 'error');
+  }
+}
+
+/* ───────────────────────────────────────────────
+   ALERT / ERROR HELPERS
+─────────────────────────────────────────────── */
+function showAlert(id, msg, type) {
+  const el = document.getElementById(id);
+  el.innerHTML = msg;
+  el.className = 'auth-alert auth-alert-' + type + ' show';
+}
+function showFieldErr(id) {
+  document.getElementById(id).style.display = 'block';
+}
+function clearAlerts() {
+  document.querySelectorAll('.auth-alert').forEach(el => el.classList.remove('show'));
+  document.querySelectorAll('.field-error').forEach(el => el.style.display = 'none');
+}
+
+/* ───────────────────────────────────────────────
+   SECTION NAV (Add / View)
+─────────────────────────────────────────────── */
+function showSection(sec) {
+  document.getElementById('sec-add').style.display  = sec === 'add'  ? 'block' : 'none';
+  document.getElementById('sec-view').style.display = sec === 'view' ? 'block' : 'none';
+  document.getElementById('nav-add').className  = 'btn ' + (sec === 'add'  ? 'btn-primary' : 'btn-secondary');
+  document.getElementById('nav-view').className = 'btn ' + (sec === 'view' ? 'btn-primary' : 'btn-secondary');
+  if (sec === 'view') renderTable();
+}
+
+/* ───────────────────────────────────────────────
+   TOAST
+─────────────────────────────────────────────── */
+let toastTimer;
+function toast(msg, type='success') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast-' + type;
+  t.style.display = 'block';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3500);
+}
+
+/* ───────────────────────────────────────────────
+   STATS
+─────────────────────────────────────────────── */
+function updateStats() {
+  const rooms = loadRooms();
+  document.getElementById('stat-total').textContent = rooms.length;
+  document.getElementById('stat-avail').textContent = rooms.filter(r => r.status==='Available').length;
+  document.getElementById('stat-full').textContent  = rooms.filter(r => r.status==='Full').length;
+  document.getElementById('stat-beds').textContent  = rooms.reduce((s,r) => s + r.capacity, 0);
+  document.getElementById('stat-occ').textContent   = rooms.reduce((s,r) => s + r.occupied, 0);
+}
+
+/* ───────────────────────────────────────────────
+   ROOMS CRUD
+─────────────────────────────────────────────── */
+function loadRooms() { return JSON.parse(localStorage.getItem(ROOMS_KEY) || '[]'); }
+function saveRooms(r) { localStorage.setItem(ROOMS_KEY, JSON.stringify(r)); }
+function nextId() { const r = loadRooms(); return r.length ? Math.max(...r.map(x=>x.id))+1 : 1; }
+
+function addRoom(e) {
+  e.preventDefault();
+  const num  = document.getElementById('f-num').value.trim();
+  const type = document.getElementById('f-type').value;
+  const cap  = parseInt(document.getElementById('f-cap').value, 10);
+  const occ  = parseInt(document.getElementById('f-occ').value, 10) || 0;
+  const stat = document.getElementById('f-status').value;
+  if (occ > cap) { toast('⚠️ Occupied beds cannot exceed capacity!','warning'); return; }
+  const rooms = loadRooms();
+  if (rooms.find(r => r.number.toLowerCase() === num.toLowerCase())) {
+    toast('⚠️ Room "'+num+'" already exists!','warning'); return;
+  }
+  rooms.push({ id:nextId(), number:num, type, capacity:cap, occupied:occ, status:stat });
+  saveRooms(rooms);
+  updateStats();
+  document.getElementById('add-form').reset();
+  toast('✅ Room '+num+' added successfully!','success');
+  showSection('view');
+}
+
+function renderTable() {
+  const rooms  = loadRooms();
+  const q      = (document.getElementById('search-box').value||'').toLowerCase();
+  const list   = rooms.filter(r =>
+    r.number.toLowerCase().includes(q) || r.type.toLowerCase().includes(q) || r.status.toLowerCase().includes(q)
+  );
+  document.getElementById('room-count').textContent = list.length;
+  const tbody = document.getElementById('room-tbody');
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="9"><div class="no-data"><div class="no-data-icon">🏨</div>
+      <p>${rooms.length===0?'No rooms yet.':'No rooms match your search.'}</p>
+      ${rooms.length===0?'<button class="btn btn-primary btn-sm" onclick="showSection(\'add\')">➕ Add First Room</button>':''}
+    </div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = list.map((r,i) => {
+    const avail = r.capacity - r.occupied;
+    const pct   = Math.round((r.occupied / r.capacity) * 100);
+    const fc    = pct===100 ? '#dc2626' : pct>=60 ? '#d97706' : '#16a34a';
+    const sb    = r.status==='Full'
+      ? '<span class="status s-full">🔴 Full</span>'
+      : '<span class="status s-available">🟢 Available</span>';
+    return `<tr>
+      <td><strong>${i+1}</strong></td>
+      <td><strong style="color:var(--primary)">${esc(r.number)}</strong></td>
+      <td>${esc(r.type)}</td><td>${r.capacity}</td><td>${r.occupied}</td><td>${avail}</td>
+      <td>
+        <div style="display:flex;align-items:center;gap:6px">
+          <div class="occ-bar"><div class="occ-fill" style="width:${pct}%;background:${fc}"></div></div>
+          <span style="font-size:0.79rem;color:var(--muted);font-weight:600">${pct}%</span>
+        </div>
+      </td>
+      <td>${sb}</td>
+      <td><div class="td-actions">
+        <button class="btn btn-purple btn-sm" onclick="openEdit(${r.id})">✏️ Edit</button>
+        <button class="btn btn-danger  btn-sm" onclick="openConfirm(${r.id},'${esc(r.number)}')">🗑️ Del</button>
+      </div></td>
+    </tr>`;
+  }).join('');
+}
+
+/* ── EDIT ── */
+let deleteTargetId = null;
+function openEdit(id) {
+  const r = loadRooms().find(x => x.id===id);
+  if (!r) return;
+  document.getElementById('e-id').value     = r.id;
+  document.getElementById('e-num').value    = r.number;
+  document.getElementById('e-type').value   = r.type;
+  document.getElementById('e-cap').value    = r.capacity;
+  document.getElementById('e-occ').value    = r.occupied;
+  document.getElementById('e-status').value = r.status;
+  document.getElementById('edit-modal').classList.add('open');
+}
+function closeModal() { document.getElementById('edit-modal').classList.remove('open'); }
+function saveEdit(e) {
+  e.preventDefault();
+  const id  = parseInt(document.getElementById('e-id').value,10);
+  const num = document.getElementById('e-num').value.trim();
+  const cap = parseInt(document.getElementById('e-cap').value,10);
+  const occ = parseInt(document.getElementById('e-occ').value,10)||0;
+  if (occ>cap) { toast('⚠️ Occupied beds cannot exceed capacity!','warning'); return; }
+  let rooms = loadRooms();
+  if (rooms.find(r => r.number.toLowerCase()===num.toLowerCase() && r.id!==id)) {
+    toast('⚠️ Room "'+num+'" already exists!','warning'); return;
+  }
+  rooms = rooms.map(r => r.id===id
+    ? { id, number:num, type:document.getElementById('e-type').value,
+        capacity:cap, occupied:occ, status:document.getElementById('e-status').value }
+    : r);
+  saveRooms(rooms); updateStats(); renderTable(); closeModal();
+  toast('✅ Room '+num+' updated!','success');
+}
+
+/* ── DELETE ── */
+function openConfirm(id,num) {
+  deleteTargetId = id;
+  document.getElementById('confirm-msg').textContent = 'Delete Room "'+num+'"? This cannot be undone.';
+  document.getElementById('confirm-modal').classList.add('open');
+}
+function closeConfirm() { deleteTargetId=null; document.getElementById('confirm-modal').classList.remove('open'); }
+function confirmDelete() {
+  if (deleteTargetId===null) return;
+  let rooms = loadRooms();
+  const r   = rooms.find(x => x.id===deleteTargetId);
+  rooms = rooms.filter(x => x.id!==deleteTargetId);
+  saveRooms(rooms); updateStats(); renderTable(); closeConfirm();
+  toast('🗑️ Room "'+(r?r.number:'')+'" deleted!','error');
+}
+
+/* ── HELPERS ── */
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+/* ── Close overlays on backdrop click ── */
+document.getElementById('edit-modal').addEventListener('click', e => { if(e.target===e.currentTarget) closeModal(); });
+document.getElementById('confirm-modal').addEventListener('click', e => { if(e.target===e.currentTarget) closeConfirm(); });
+
+/* ── START ── */
+init();
+</script>
+</body>
+</html>

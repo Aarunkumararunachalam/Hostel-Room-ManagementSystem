@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  web.xml — Deployment Descriptor for Hostel Room Management System
+  ================================================================
+  This file registers your servlets with the web server (Tomcat).
+  Each <servlet> block names a class, and each <servlet-mapping>
+  block maps a URL pattern to that servlet.
+
+  If you use @WebServlet annotations (already done in each servlet),
+  this file is optional for Servlet 3.0+. It is included here for
+  clarity and compatibility with older Tomcat versions.
+  ================================================================
+-->
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
+                             http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd"
+         version="3.1">
+
+  <!-- Application display name -->
+  <display-name>Hostel Room Management System</display-name>
+
+  <!-- Default welcome page -->
+  <welcome-file-list>
+    <welcome-file>index.html</welcome-file>
+  </welcome-file-list>
+
+  <!-- ============================================================
+       SERVLET DECLARATIONS
+  ============================================================ -->
+
+  <!-- AddRoom Servlet -->
+  <servlet>
+    <servlet-name>AddRoomServlet</servlet-name>
+    <servlet-class>com.hostel.servlet.AddRoomServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddRoomServlet</servlet-name>
+    <url-pattern>/AddRoom</url-pattern>
+  </servlet-mapping>
+
+  <!-- ViewRooms Servlet -->
+  <servlet>
+    <servlet-name>ViewRoomsServlet</servlet-name>
+    <servlet-class>com.hostel.servlet.ViewRoomsServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>ViewRoomsServlet</servlet-name>
+    <url-pattern>/ViewRooms</url-pattern>
+  </servlet-mapping>
+
+  <!-- EditRoom Servlet -->
+  <servlet>
+    <servlet-name>EditRoomServlet</servlet-name>
+    <servlet-class>com.hostel.servlet.EditRoomServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>EditRoomServlet</servlet-name>
+    <url-pattern>/EditRoom</url-pattern>
+  </servlet-mapping>
+
+  <!-- DeleteRoom Servlet -->
+  <servlet>
+    <servlet-name>DeleteRoomServlet</servlet-name>
+    <servlet-class>com.hostel.servlet.DeleteRoomServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DeleteRoomServlet</servlet-name>
+    <url-pattern>/DeleteRoom</url-pattern>
+  </servlet-mapping>
+
+</web-app>

@@ -1,0 +1,21 @@
+This folder must contain the required JAR files for the project to compile and run.
+
+Required JARs:
+--------------
+1. mysql-connector-j-8.x.x.jar
+   → Download from: https://dev.mysql.com/downloads/connector/j/
+   → Choose: "Platform Independent" → Download the ZIP → extract the .jar
+
+2. servlet-api.jar  (only needed if NOT using Apache Ant with Tomcat path)
+   → Found in: <Tomcat installation>/lib/servlet-api.jar
+   → Copy it here OR reference Tomcat's lib in build.xml
+
+Steps:
+------
+1. Download mysql-connector-j-8.x.x.jar from the MySQL website.
+2. Place it in this folder (WebContent/WEB-INF/lib/).
+3. The Ant build script (build.xml) will automatically include it in the WAR.
+4. In Eclipse/IntelliJ, right-click the JAR → "Add to Build Path".
+
+NOTE: The JAR files are NOT included in this project to keep the
+      repository lightweight. You must download them separately.
